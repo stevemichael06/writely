@@ -238,6 +238,12 @@ function analyzeHeadingStructure(levels: number[]): HeadingStructure {
     isValid = false;
   }
 
+  // Check for multiple H1 headings
+  if (levels.filter((level) => level === 1).length > 1) {
+    messages.push('Multiple H1 headings are not recommended for SEO');
+    isValid = false;
+  }
+
   // Check for proper hierarchy
   for (let i = 1; i < levels.length; i++) {
     if (levels[i] - levels[i - 1] > 1) {
